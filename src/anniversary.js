@@ -14,20 +14,32 @@
     const sky = document.createElement('div');
     sky.className = 'anniversary-fireworks';
     sky.setAttribute('aria-hidden', 'true');
+    const stars = document.createElement('div');
+    stars.className = 'anniversary-stars';
+    for(let i=0;i<90;i++) {
+      const star = document.createElement('i');
+      star.style.left = (i*37%100)+'%';
+      star.style.top = (i*61%100)+'%';
+      stars.appendChild(star);
+    }
+    sky.appendChild(stars);
+    const rocket = document.createElement('div');
+    rocket.className = 'anniversary-rocket';
+    sky.appendChild(rocket);
     const title = document.createElement('strong');
     title.textContent = '200일'; sky.appendChild(title);
     const colors = ['#ffd58a', '#ff9ac7', '#a6ddff', '#c5b4ff', '#aff0cf'];
-    [[28,30],[72,24],[50,48],[22,62],[78,60]].forEach(([x,y],n) => {
+    [[50,30],[72,24],[50,48],[22,62],[78,60]].forEach(([x,y],n) => {
       const burst = document.createElement('div');
       burst.className = 'anniversary-burst';
       burst.style.left = x+'%'; burst.style.top = y+'%';
-      for(let i=0;i<28;i++) {
+      for(let i=0;i<56;i++) {
         const spark = document.createElement('i');
-        const angle = i/28*Math.PI*2;
-        const radius = 65+(i%3)*22;
+        const angle = i/56*Math.PI*2;
+        const radius = 95+(i%3)*30;
         spark.style.setProperty('--dx', Math.cos(angle)*radius+'px');
         spark.style.setProperty('--dy', Math.sin(angle)*radius+'px');
-        spark.style.setProperty('--delay', n*.35+'s');
+        spark.style.setProperty('--delay', (3+n*.4)+'s');
         spark.style.background = colors[n];
         burst.appendChild(spark);
       }
@@ -35,7 +47,7 @@
     });
     dialog.appendChild(sky);
     dialog.classList.add('anniversary-intro');
-    introTimer = setTimeout(stopIntro, 3400);
+    introTimer = setTimeout(stopIntro, 7500);
   }
   motion.addEventListener('change', () => { if(motion.matches) stopIntro(); });
   document.addEventListener('visibilitychange', () => { if(document.hidden) stopIntro(); });
