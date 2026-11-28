@@ -1050,7 +1050,7 @@ function buildToday(){
   </div>
   <button type="button" class="school-home-link" data-school-action="open">학교 공지 확인 <span aria-hidden="true">›</span></button>`;
 
-  if(TODAY==='2026-11-29') h+='<button type="button" class="anniversary-entry" onclick="window.ScheduleAnniversary.open()">200일</button>';
+  if(new Date(Date.now()+9*60*60*1000).toISOString().slice(0,10)==='2026-11-29') h+='<button type="button" class="anniversary-entry" onclick="window.ScheduleAnniversary.open()">200일</button>';
 
   if(!evs.length){
     h+=`<div class="today-empty">${dataReady?'📅 오늘은 등록된 일정이 없어요':'일정을 불러오지 못했어요. 새로고침해 주세요.'}</div>`;
