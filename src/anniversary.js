@@ -49,10 +49,11 @@
         <header><p>2026.11.29</p><h1 id="anniversary-title">200일</h1></header>
         <div class="anniversary-art"><img src="anniversary-portrait.png" alt="직접 그린 여자친구의 윤곽 그림"><img src="anniversary-handwriting.png" alt="200일 기념 손편지"></div>`;
       dialog.querySelector('button').onclick = () => dialog.close();
-      dialog.addEventListener('close', () => { stopIntro(); opener?.focus(); });
+      dialog.addEventListener('close', () => { stopIntro(); window.ScheduleNavigation?.closed(dialog); opener?.focus(); });
       document.body.appendChild(dialog);
     }
     if (!dialog.open) dialog.showModal();
+    window.ScheduleNavigation?.opened(dialog);
     dialog.scrollTop = 0;
     startIntro();
   }};

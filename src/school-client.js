@@ -555,7 +555,7 @@
       if (scheduleReady && !document.hidden && relevantViews.has(view)) return refresh({force: changed});
       return Promise.resolve(null);
     };
-    const open = () => { root.sw('school'); if (root.location.hash !== '#school') root.history.replaceState(null, '', '#school'); };
+    const open = () => { root.sw('school'); if (root.location.hash !== '#school') root.history.replaceState(root.history.state, '', '#school'); };
     const openSource = async sourceId => {
       if (typeof sourceId !== 'string' || !sourceId) return false;
       root.closePanel?.(); open(); await refresh({force: true});

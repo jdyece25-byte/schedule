@@ -256,7 +256,7 @@
     }
     document.body.appendChild(dialog);
     dialog.querySelector('.birthday-close').addEventListener('click', () => dialog.close());
-    dialog.addEventListener('close', () => { clearBlow(); stop(); if (opener?.isConnected) opener.focus(); });
+    dialog.addEventListener('close', () => { clearBlow(); stop(); window.ScheduleNavigation?.closed(dialog); if (opener?.isConnected) opener.focus(); });
     dialog.querySelector('.birthday-candle-button').addEventListener('click', toggleCandle);
     dialog.querySelector('.birthday-blow').addEventListener('click', toggleCandle);
     dialog.querySelector('.birthday-skip').addEventListener('click', () => {
@@ -274,6 +274,7 @@
       clearBlow(); setCandle(true); dialog.classList.remove('candles-blown');
       dialog.querySelector('.birthday-letter').hidden = true;
       dialog.showModal();
+      window.ScheduleNavigation?.opened(dialog);
       dialog.querySelector('.birthday-scroll').scrollTop = 0;
       startIntro();
     }

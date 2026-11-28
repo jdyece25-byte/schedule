@@ -1632,5 +1632,48 @@ window.scheduleDataReady=loadData().then(()=>{
 <script src="push-client.js?v=20260914-push2"></script>
 <script src="school-calendar.js?v=20260915-calendar1"></script>
 <script src="school-client.js?v=20260915-calendar1"></script>
+<script>
+// Browser history tracks tabs and celebration dialogs without trapping exit.
+(() => {
+  const dialogs = new Map();
+  let restoring = false;
+  let current = {view: document.querySelector('.view.on')?.id.slice(2) || 'today', dialog: null};
+  const url = view => location.pathname + location.search + (view === 'school' ? '#school' : '');
+  const save = (state, replace=false) => {
+    current = state;
+    history[replace ? 'replaceState' : 'pushState']({...history.state, scheduleNav:state}, '', url(state.view));
+  };
+  save(current, true);
+  const switchView = window.sw;
+  window.sw = function(view) {
+    switchView(view);
+    const actual = document.querySelector('.view.on')?.id.slice(2) || 'today';
+    if (!restoring && actual !== current.view) save({view:actual, dialog:null});
+  };
+  window.ScheduleNavigation = {
+    opened(dialog) {
+      const key = dialog.className;
+      dialogs.set(key, dialog);
+      if (!restoring && current.dialog !== key) save({...current, dialog:key});
+    },
+    closed(dialog) {
+      if (!restoring && current.dialog === dialog.className) history.back();
+    }
+  };
+  window.addEventListener('popstate', event => {
+    const next = event.state?.scheduleNav;
+    if (!next) return;
+    restoring = true;
+    current = next;
+    for (const [key, dialog] of dialogs) {
+      if (dialog.open && key !== next.dialog) dialog.close();
+    }
+    switchView(next.view);
+    const dialog = dialogs.get(next.dialog);
+    if (dialog && !dialog.open) dialog.showModal();
+    restoring = false;
+  });
+})();
+</script>
 </body>
 </html>
