@@ -15,6 +15,7 @@ FRONTEND_FILES = (
     "push-client.js", "push-client.css", "manifest.webmanifest", "sw.js",
     "push-config.json", "icon-192.png", "icon-512.png", "badge-96.png",
     "school-client.js", "school-client.css", "school-calendar.js",
+    "anniversary.js", "anniversary.css", "anniversary-letter.png", "anniversary-portrait.png", "anniversary-handwriting.png",
     "birthday.js", "birthday.css", "birthday-night.webp", "birthday-blow.webp",
 )
 

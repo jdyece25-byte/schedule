@@ -1,0 +1,9 @@
+.anniversary-entry{display:block;width:100%;padding:16px;margin:10px 0;border:1px solid #e8a4b5;border-radius:14px;background:#fff0f4;color:#8f294a;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.anniversary-dialog{box-sizing:border-box;width:min(600px,94vw);max-height:90dvh;overflow:auto;padding:32px 24px;border:0;border-radius:22px;background:#fffaf7;color:#442b34;box-shadow:0 24px 80px #0005}
+.anniversary-dialog::backdrop{background:#24121dbb;backdrop-filter:blur(5px)}
+.anniversary-close{position:sticky;top:0;float:right;border:0;border-radius:50%;width:44px;height:44px;background:#f8e1e7;color:#70283f;font-size:28px;cursor:pointer}
+.anniversary-dialog header{text-align:center;clear:both;padding:8px 0 22px;border-bottom:1px solid #edd5dc}
+.anniversary-hearts{font-size:34px;color:#c24b71;letter-spacing:12px}.anniversary-dialog h1{font-size:clamp(24px,6vw,34px);color:#9f3656}.anniversary-dialog header p{font-size:14px}
+.anniversary-dialog article{font-size:19px;line-height:2;word-break:keep-all;overflow-wrap:anywhere;padding-top:12px}.anniversary-dialog article p{margin:20px 0}.anniversary-love{font-size:30px;text-align:center;color:#b93d62}.anniversary-sign{text-align:right}
+
+.anniversary-art{display:grid;grid-template-columns:0.7fr 1fr;gap:10px;align-items:center;margin:24px 0}.anniversary-art img{display:block;width:100%;height:auto}.anniversary-art a{color:#8f294a;text-align:center;font-size:13px}.anniversary-art span{display:block;margin-top:12px}.anniversary-dialog summary{padding:16px;cursor:pointer;color:#8f294a;font-size:16px}.anniversary-dialog details[open]{border-top:1px solid #edd5dc}@media(max-width:480px){.anniversary-art{grid-template-columns:1fr}.anniversary-art>img{width:65%;margin:auto}}
