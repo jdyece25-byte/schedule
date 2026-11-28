@@ -6,7 +6,7 @@ const html=fs.readFileSync(require('node:path').join(__dirname,'../index.html'),
 const source=html.match(/<script>\s*\/\/ Browser history[\s\S]*?<\/script>/)[0].replace(/^<script>|<\/script>$/g,'');
 test('Back closes the gift, then returns to the previous tab; Forward restores it',()=>{
  let view='today', index=0;const entries=[null],listeners={};
- const history={state:null,replaceState(s){this.state=s;entries[index]=s},pushState(s){entries.splice(++index);entries[index]=s;this.state=s},back(){if(index){this.state=entries[--index];listeners.popstate({state:this.state})}};
+ const history={state:null,replaceState(s){this.state=s;entries[index]=s},pushState(s){entries.splice(++index);entries[index]=s;this.state=s},back(){if(index){this.state=entries[--index];listeners.popstate({state:this.state})}}};
  const window={sw(v){view=v},addEventListener(n,fn){listeners[n]=fn}};
  const context={window,history,location:{pathname:'/schedule/',search:''},document:{querySelector(){return {id:'v-'+view}}},Map};
  vm.runInNewContext(source,context);
