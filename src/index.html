@@ -12,8 +12,8 @@
 <link rel="stylesheet" href="push-client.css?v=20260914-push1">
 <link rel="stylesheet" href="school-client.css?v=20260915-calendar1">
 <link rel="stylesheet" href="birthday.css?v=20261020-10">
-<script src="anniversary.js?v=20261129" defer></script>
-<link rel="stylesheet" href="anniversary.css?v=20261129">
+<script src="anniversary.js?v=20261129-2" defer></script>
+<link rel="stylesheet" href="anniversary.css?v=20261129-2">
 <script src="birthday.js?v=20261020-9" defer></script>
 <title>동영 스케줄</title>
 <style>
@@ -1050,6 +1050,8 @@ function buildToday(){
   </div>
   <button type="button" class="school-home-link" data-school-action="open">학교 공지 확인 <span aria-hidden="true">›</span></button>`;
 
+  if(TODAY==='2026-11-29') h+='<button type="button" class="anniversary-entry" onclick="window.ScheduleAnniversary.open()">200일</button>';
+
   if(!evs.length){
     h+=`<div class="today-empty">${dataReady?'📅 오늘은 등록된 일정이 없어요':'일정을 불러오지 못했어요. 새로고침해 주세요.'}</div>`;
   } else {
@@ -1199,7 +1201,7 @@ function buildCal(){
     dn.innerHTML=d+(ds===TODAY?' <span class="tb">오늘</span>':'');
     cell.appendChild(dn);
     if(ds==='2026-11-29'){
-      const heart=document.createElement('span');heart.textContent=' 💕';heart.title='우리 200일';dn.appendChild(heart);
+      const heart=document.createElement('span');heart.textContent=' 💕';heart.title='200일';dn.appendChild(heart);
     }
     if(ds==='2026-10-20'){
       const birthday=document.createElement('span');birthday.className='birthday-chip';
@@ -1290,7 +1292,7 @@ function selDay(ds){
   if(ds==='2026-10-20'){
     pb.innerHTML='<button type="button" class="birthday-entry" aria-label="생일 축하 열기" onclick="window.ScheduleBirthday.open()"><span aria-hidden="true">🎂</span></button>'+pb.innerHTML;
   }
-  if(ds==='2026-11-29') pb.insertAdjacentHTML('afterbegin','<button type="button" class="anniversary-entry" onclick="window.ScheduleAnniversary.open()">💕 우리 200일 · 편지 열기</button>');
+  if(ds==='2026-11-29') pb.insertAdjacentHTML('afterbegin','<button type="button" class="anniversary-entry" onclick="window.ScheduleAnniversary.open()">200일</button>');
   // Open panel (slide in on mobile, already visible on desktop)
   document.getElementById('calPanel').classList.add('open');
 }
@@ -1322,7 +1324,7 @@ function buildList(){
       gift.onclick=()=>window.ScheduleBirthday.open();g2.appendChild(gift);
     }
     if(ds==='2026-11-29'){
-      const gift=document.createElement('button');gift.type='button';gift.className='anniversary-entry';gift.textContent='💕 우리 200일 · 편지 열기';gift.onclick=()=>window.ScheduleAnniversary.open();g2.appendChild(gift);
+      const gift=document.createElement('button');gift.type='button';gift.className='anniversary-entry';gift.textContent='200일';gift.onclick=()=>window.ScheduleAnniversary.open();g2.appendChild(gift);
     }
     evs.forEach(ev=>{
       const r=document.createElement('div');r.className='lrow';
