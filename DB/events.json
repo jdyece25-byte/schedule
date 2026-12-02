@@ -5047,5 +5047,19 @@
     "lid": "acrovista",
     "loc": "아크로비스타",
     "no": "매주 토요일 · 총 16회 중 16회"
+  },
+  {
+    "d": "2026-12-04",
+    "t": "deadline",
+    "n": "공학도의 도전과 리더십 2 · 최종 피칭 발표자료 제출",
+    "s": 1020,
+    "id": "school-200e8948a8586378f60418aed5c1",
+    "school": {
+      "source_id": "b28d5acd879472e7cc16a7f5118fc0941befa57b7a5b602aa1a807d2e0cfedd8",
+      "candidate_id": "b58bf89c701d64b429634f079e756d6a7e59d1f6d899ca032cb26c8d411c24fe",
+      "course": "leadership",
+      "source_hash": "3bdd6e0e0c2c2810fdc4d896cbe76aefcfdbd27028320051fe4dca366b7e1b40",
+      "managed_hash": "725b5de35fd168b23d799302d1439147bc2e2b35cd72e2ac53daa64c485d84b7"
+    }
   }
 ]
