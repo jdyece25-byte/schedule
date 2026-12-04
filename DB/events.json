@@ -5061,5 +5061,19 @@
       "source_hash": "5672677f5275ed11d24cba1a51f7d6e5e095a8369deb5ffcaa8915153734e889",
       "managed_hash": "0c1610568681a37b8603ae0f4b508a1a4b93bcff0a1085ad82c61fcbf70bc3eb"
     }
+  },
+  {
+    "d": "2026-12-11",
+    "t": "deadline",
+    "n": "기초전자기학 및 연습 · 실습7",
+    "s": 1439,
+    "id": "school-052becd0dd321c070a9cf55ed678",
+    "school": {
+      "source_id": "7b5a6ddd7556b01d0231f1bb00db3188ebc00db1c185e976072838858f2ccec1",
+      "candidate_id": "b6e679e1cf8924ef513fe5acfea0fa70dd638cc7e5d3290ce7c22d42ce53a5a3",
+      "course": "em",
+      "source_hash": "34bc7b2382f14274194497af39089be39c7c75f1ebb18770dccca3b72d172a64",
+      "managed_hash": "17abdd60b11dc7d6af4da91ef0db2a3c3b6a22a733a6f22d11ef1470a1ce8d0c"
+    }
   }
 ]
