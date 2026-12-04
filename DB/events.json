@@ -5075,5 +5075,19 @@
       "source_hash": "34bc7b2382f14274194497af39089be39c7c75f1ebb18770dccca3b72d172a64",
       "managed_hash": "17abdd60b11dc7d6af4da91ef0db2a3c3b6a22a733a6f22d11ef1470a1ce8d0c"
     }
+  },
+  {
+    "d": "2026-12-11",
+    "t": "deadline",
+    "n": "공학도의 도전과 리더십 2 · 최종 피칭 2 발표자료 제출",
+    "s": 1020,
+    "id": "school-d3cefcc0a4aaf11691235faf6592",
+    "school": {
+      "source_id": "e77ea794e83614bb09f1115204bac8ceeb88752fb1e827bb906f2307ca1454d8",
+      "candidate_id": "36e0dbb65205fc6393dda6144463ba54c853fd97847d77a7c8a91a2fdebd4ed9",
+      "course": "leadership",
+      "source_hash": "857f965d92aecbb2078dfcc3fa2491ccf60c194dba7899eac0d5420b71fa2b16",
+      "managed_hash": "9d995440ef470c47ceb6b3fd340c593569fec853214f5fa8fec422a92ac3bf0d"
+    }
   }
 ]
