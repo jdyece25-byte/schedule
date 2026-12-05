@@ -4186,6 +4186,20 @@
     }
   },
   {
+    "d": "2026-12-04",
+    "t": "deadline",
+    "n": "공학도의 도전과 리더십 2 · (수정)최종 피칭 1 발표자료 제출",
+    "s": 1020,
+    "id": "school-200e8948a8586378f60418aed5c1",
+    "school": {
+      "source_id": "b28d5acd879472e7cc16a7f5118fc0941befa57b7a5b602aa1a807d2e0cfedd8",
+      "candidate_id": "b58bf89c701d64b429634f079e756d6a7e59d1f6d899ca032cb26c8d411c24fe",
+      "course": "leadership",
+      "source_hash": "5672677f5275ed11d24cba1a51f7d6e5e095a8369deb5ffcaa8915153734e889",
+      "managed_hash": "0c1610568681a37b8603ae0f4b508a1a4b93bcff0a1085ad82c61fcbf70bc3eb"
+    }
+  },
+  {
     "id": "2026fall-leadership-2026-12-04",
     "d": "2026-12-04",
     "t": "class",
@@ -4238,9 +4252,9 @@
     "d": "2026-12-05",
     "t": "tutor",
     "n": "과외 · 연제이",
-    "ti": "20:00–22:00",
-    "s": 1200,
-    "e": 1320,
+    "ti": "17:00–19:00",
+    "s": 1020,
+    "e": 1140,
     "no": "매주 토요일 · 2026년 12월 말까지 · 장소·온라인 여부 미정 · 정산 카운트: 예정 2회차 (11/28 기준) · 1번째 정산 묶음의 2/4회"
   },
   {
@@ -4400,6 +4414,20 @@
     "no": "장소·온라인 여부 확인 필요 · 매주 목요일"
   },
   {
+    "d": "2026-12-11",
+    "t": "deadline",
+    "n": "공학도의 도전과 리더십 2 · 최종 피칭 2 발표자료 제출",
+    "s": 1020,
+    "id": "school-d3cefcc0a4aaf11691235faf6592",
+    "school": {
+      "source_id": "e77ea794e83614bb09f1115204bac8ceeb88752fb1e827bb906f2307ca1454d8",
+      "candidate_id": "36e0dbb65205fc6393dda6144463ba54c853fd97847d77a7c8a91a2fdebd4ed9",
+      "course": "leadership",
+      "source_hash": "857f965d92aecbb2078dfcc3fa2491ccf60c194dba7899eac0d5420b71fa2b16",
+      "managed_hash": "9d995440ef470c47ceb6b3fd340c593569fec853214f5fa8fec422a92ac3bf0d"
+    }
+  },
+  {
     "id": "2026fall-leadership-2026-12-11",
     "d": "2026-12-11",
     "t": "class",
@@ -4411,6 +4439,20 @@
     "lid": "snu38",
     "loc": "서울대 38동 422호",
     "no": "최종 피칭 2 · Intro 강의계획표 기준"
+  },
+  {
+    "d": "2026-12-11",
+    "t": "deadline",
+    "n": "기초전자기학 및 연습 · 실습7",
+    "s": 1439,
+    "id": "school-052becd0dd321c070a9cf55ed678",
+    "school": {
+      "source_id": "7b5a6ddd7556b01d0231f1bb00db3188ebc00db1c185e976072838858f2ccec1",
+      "candidate_id": "b6e679e1cf8924ef513fe5acfea0fa70dd638cc7e5d3290ce7c22d42ce53a5a3",
+      "course": "em",
+      "source_hash": "34bc7b2382f14274194497af39089be39c7c75f1ebb18770dccca3b72d172a64",
+      "managed_hash": "17abdd60b11dc7d6af4da91ef0db2a3c3b6a22a733a6f22d11ef1470a1ce8d0c"
+    }
   },
   {
     "id": "20260921T051621998Z-a1108ae0-438a-4328-af5e-7165046bc52d-13",
@@ -5047,47 +5089,5 @@
     "lid": "acrovista",
     "loc": "아크로비스타",
     "no": "매주 토요일 · 총 16회 중 16회"
-  },
-  {
-    "d": "2026-12-04",
-    "t": "deadline",
-    "n": "공학도의 도전과 리더십 2 · (수정)최종 피칭 1 발표자료 제출",
-    "s": 1020,
-    "id": "school-200e8948a8586378f60418aed5c1",
-    "school": {
-      "source_id": "b28d5acd879472e7cc16a7f5118fc0941befa57b7a5b602aa1a807d2e0cfedd8",
-      "candidate_id": "b58bf89c701d64b429634f079e756d6a7e59d1f6d899ca032cb26c8d411c24fe",
-      "course": "leadership",
-      "source_hash": "5672677f5275ed11d24cba1a51f7d6e5e095a8369deb5ffcaa8915153734e889",
-      "managed_hash": "0c1610568681a37b8603ae0f4b508a1a4b93bcff0a1085ad82c61fcbf70bc3eb"
-    }
-  },
-  {
-    "d": "2026-12-11",
-    "t": "deadline",
-    "n": "기초전자기학 및 연습 · 실습7",
-    "s": 1439,
-    "id": "school-052becd0dd321c070a9cf55ed678",
-    "school": {
-      "source_id": "7b5a6ddd7556b01d0231f1bb00db3188ebc00db1c185e976072838858f2ccec1",
-      "candidate_id": "b6e679e1cf8924ef513fe5acfea0fa70dd638cc7e5d3290ce7c22d42ce53a5a3",
-      "course": "em",
-      "source_hash": "34bc7b2382f14274194497af39089be39c7c75f1ebb18770dccca3b72d172a64",
-      "managed_hash": "17abdd60b11dc7d6af4da91ef0db2a3c3b6a22a733a6f22d11ef1470a1ce8d0c"
-    }
-  },
-  {
-    "d": "2026-12-11",
-    "t": "deadline",
-    "n": "공학도의 도전과 리더십 2 · 최종 피칭 2 발표자료 제출",
-    "s": 1020,
-    "id": "school-d3cefcc0a4aaf11691235faf6592",
-    "school": {
-      "source_id": "e77ea794e83614bb09f1115204bac8ceeb88752fb1e827bb906f2307ca1454d8",
-      "candidate_id": "36e0dbb65205fc6393dda6144463ba54c853fd97847d77a7c8a91a2fdebd4ed9",
-      "course": "leadership",
-      "source_hash": "857f965d92aecbb2078dfcc3fa2491ccf60c194dba7899eac0d5420b71fa2b16",
-      "managed_hash": "9d995440ef470c47ceb6b3fd340c593569fec853214f5fa8fec422a92ac3bf0d"
-    }
   }
 ]
