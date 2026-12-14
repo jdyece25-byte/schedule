@@ -527,6 +527,14 @@ body{
   <!-- NL Event Input -->
   <div class="nl-section">
     <div class="nl-label bridge-cal-label"><span>자연어로 일정 요청</span><button type="button" class="bridge-link" id="bridge-cal-link" data-bridge-action="open-requests">요청 내역 · 연결 설정</button></div>
+    <details id="recentCommands" style="font-size:12px;margin:5px 0;color:var(--tx2)">
+      <summary style="cursor:pointer">최근 명령 불러오기</summary>
+      <div style="display:flex;gap:6px;margin:6px 0">
+        <select aria-label="최근 명령" style="min-width:0;flex:1;background:var(--s3);color:inherit"></select>
+        <button type="button" class="bridge-link">다시 쓰기</button>
+        <button type="button" class="bridge-link">이어서 요청</button>
+      </div>
+    </details>
     <div class="nl-row">
       <textarea id="cal-nl-input" class="nl-ta" placeholder="예: 다음 주 월요일 오전 10시부터 1시까지 교대역 과외"></textarea>
       <button class="nl-send" id="cal-nl-btn" onclick="calNLParse()" title="일정 요청 보내기" aria-label="일정 요청 보내기">↑</button>
@@ -1629,6 +1637,56 @@ window.scheduleDataReady=loadData().then(()=>{
 });
 </script>
 <script src="bridge-client.js?v=20260914-layout"></script>
+<script>
+for(const area of document.querySelectorAll('#calGrid,#listWrap')){
+  let start=null;
+  area.style.touchAction='pan-y pinch-zoom';
+  area.addEventListener('touchstart',e=>{
+    start=e.touches.length===1?e.touches[0]:null;
+  },{passive:true});
+  area.addEventListener('touchcancel',()=>{start=null});
+  area.addEventListener('touchend',e=>{
+    const first=start;
+    start=null;
+    if(!first || e.touches.length || !e.changedTouches.length)return;
+    const end=e.changedTouches[0];
+    const x=end.clientX-first.clientX, y=end.clientY-first.clientY;
+    if(Math.abs(x)<50 || Math.abs(x)<1.6*Math.abs(y))return;
+    if(e.cancelable)e.preventDefault();
+    changeMonth(x<0?1:-1);
+  },{passive:false});
+}
+(()=>{
+  const box=document.getElementById('recentCommands');
+  const list=box.querySelector('select'), input=document.getElementById('cal-nl-input');
+  const [reuse,follow]=box.querySelectorAll('button');
+  box.ontoggle=()=>{
+    if(!box.open)return;
+    const rows=window.ScheduleBridge?.client?.rows || [];
+    list.replaceChildren();
+    for(const {request} of rows)list.add(new Option(request.today+' · '+request.text,request.id));
+    if(!rows.length)list.add(new Option('최근 명령이 없습니다',''));
+    reuse.disabled=follow.disabled=!rows.length;
+  };
+  function loadCommand(context){
+    const request=window.ScheduleBridge?.client?.rows.find(r=>r.request.id===list.value)?.request;
+    if(!request)return;
+    const draft=input.value;
+    if(context){
+      input.value='이전 요청('+request.today+', 참고용이며 다시 실행하지 마세요) '+JSON.stringify(request.text)+'\n이번 요청만 처리해 주세요. '+draft;
+    }else{
+      if(draft && draft!==request.text && !confirm('작성 중인 내용을 선택한 명령으로 바꿀까요?'))return;
+      input.value=request.text;
+    }
+    box.open=false;
+    input.dispatchEvent(new Event('input',{bubbles:true}));
+    input.focus();
+    input.setSelectionRange(input.value.length,input.value.length);
+  }
+  reuse.onclick=()=>loadCommand(false);
+  follow.onclick=()=>loadCommand(true);
+})();
+</script>
 <script src="push-client.js?v=20260914-push2"></script>
 <script src="school-calendar.js?v=20260915-calendar1"></script>
 <script src="school-client.js?v=20261129-nav"></script>
