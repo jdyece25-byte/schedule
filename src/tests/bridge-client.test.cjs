@@ -442,14 +442,18 @@ test('completed sync retains newer manual commits and blocks divergent main hist
   }
 });
 
-test('inline natural language actions route only to bridge and handle missing script', async () => {
+test('screen commands stay local and schedule requests route to bridge', async () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   const parse = html.match(/async function parseNL\(\)\{([\s\S]*?)\n\}/)[0];
   const cal = html.match(/async function calNLParse\(\)\{([\s\S]*?)\n\}/)[0];
   const received = [];
-  const element = {textContent: '', style: {}};
+  const element = {textContent: '', style: {},value:''};
   const context = vm.createContext({window: {ScheduleBridge: {submitFrom: source => received.push(source)}}, setStatus: (...args) => received.push(args), document: {getElementById: () => element}});
-  vm.runInContext(parse + '\n' + cal, context);
+  vm.runInContext(html.slice(html.indexOf('const uiRules='),html.indexOf('async function parseNL')) + parse + '\n' + cal, context);
+  element.value='화면 글씨 크게';
+  await vm.runInContext('calNLParse()',context);
+  assert.equal(element.value,'');
+  assert.deepEqual(received,[]);
   await vm.runInContext('parseNL()', context);
   await vm.runInContext('calNLParse()', context);
   assert.deepEqual(received, ['edit', 'cal']);

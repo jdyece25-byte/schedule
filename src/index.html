@@ -419,6 +419,7 @@ body{
   .tl-card{border-radius:11px}
 }
 </style>
+<style id="calendarPrefs"></style>
 </head>
 <body>
 
@@ -536,7 +537,7 @@ body{
       </div>
     </details>
     <div class="nl-row">
-      <textarea id="cal-nl-input" class="nl-ta" placeholder="예: 다음 주 월요일 오전 10시부터 1시까지 교대역 과외"></textarea>
+      <textarea id="cal-nl-input" class="nl-ta" placeholder="예: 내일 10시 과외 또는 화면 글씨 크게"></textarea>
       <button class="nl-send" id="cal-nl-btn" onclick="calNLParse()" title="일정 요청 보내기" aria-label="일정 요청 보내기">↑</button>
     </div>
     <div id="cal-nl-status" style="font-size:11px;color:var(--tx2);margin-top:5px;display:none"></div>
@@ -927,7 +928,50 @@ async function recommendTime(){
 
 // ── NL PARSE ─────────────────────────────────────────────────────────
 let pendingParsed=null;
+const uiRules={
+  large:'.cal-main .chip,.cal-main .more{font-size:11px}.cal-main .dn,.cal-main .lt{font-size:14px}',
+  small:'.cal-main .chip{font-size:7px}.cal-main .dn,.cal-main .lt{font-size:10px}',
+  hideLegend:'.cal-main .leg{display:none}',
+  hideNews:'.cal-main .calendar-school-bar{display:none}',
+  wide:'.cal-main .cal-grid{gap:6px}',
+  tight:'.cal-main .cal-grid{gap:1px}'
+};
+const uiStyle=document.getElementById('calendarPrefs');
+const uiKey='schedule.calendar.ui.v1';
+let uiPrefs=[];
+function paintPrefs(){uiStyle.textContent=uiPrefs.map(k=>uiRules[k]).join('\n');}
+try{
+  uiPrefs=JSON.parse(localStorage.getItem(uiKey)||'[]').filter(k=>Object.hasOwn(uiRules,k));
+  paintPrefs();
+}catch{}
+function calendarCommand(id,status){
+  const el=document.getElementById(id), raw=el.value.trim();
+  if(!/^(화면|ui)(?:[ :]|$)/i.test(raw))return false;
+  const cmd=raw.replace(/^(화면|ui)[ :]*(달력)?/i,'').replace(/\s/g,'').replace(/(해줘|줘|해주세요|해|해줘요)[.!]?$/,'');
+  const commands=[
+    [/^(글씨|글자|폰트)(크기)?(를|좀)?(크게|키워)$/,['large','small'],'large'],
+    [/^(글씨|글자|폰트)(크기)?(를|좀)?(작게|줄여)$/,['large','small'],'small'],
+    [/^범례(를)?(숨겨|숨기기|꺼)$/,['hideLegend'],'hideLegend'],
+    [/^범례(를)?(보여|표시|켜)$/,['hideLegend']],
+    [/^(학교)?공지(바)?(를)?(숨겨|숨기기|꺼)$/,['hideNews'],'hideNews'],
+    [/^(학교)?공지(바)?(를)?(보여|표시|켜)$/,['hideNews']],
+    [/^(칸)?간격(을)?(넓게|넓혀)$/,['wide','tight'],'wide'],
+    [/^(칸)?간격(을)?(좁게|좁혀)$/,['wide','tight'],'tight'],
+    [/^(초기화|원래대로|기본값)$/,Object.keys(uiRules)]
+  ];
+  const match=commands.find(([pattern])=>pattern.test(cmd));
+  const out=document.getElementById(status);
+  out.style.display='block';
+  if(!match){out.textContent='화면 명령 예시 · 화면 글씨 크게/작게 · 화면 범례 숨겨/보여 · 화면 공지 숨겨/보여 · 화면 간격 넓게/좁게 · 화면 초기화';return true;}
+  uiPrefs=uiPrefs.filter(k=>!match[1].includes(k));
+  if(match[2])uiPrefs.push(match[2]);
+  paintPrefs();el.value='';
+  out.textContent='이 기기의 달력에 적용했어요. 되돌리려면 “화면 초기화”를 입력하세요.';
+  try{localStorage.setItem(uiKey,JSON.stringify(uiPrefs));}catch{out.textContent='이번 화면에만 적용했어요. 저장 공간을 확인하세요.';}
+  return true;
+}
 async function parseNL(){
+  if(calendarCommand('nl-input','nl-status'))return;
   if(!window.ScheduleBridge){setStatus('nl-status','요청 연결을 불러오지 못했습니다. 새로고침해 주세요.','err');return;}
   return window.ScheduleBridge.submitFrom('edit');
 }
@@ -1187,6 +1231,12 @@ function buildCal(){
   summary.title=[summary.textContent,schoolState?.text].filter(Boolean).join(' · ');
   document.getElementById('calendar-month').textContent=`${calendarYear}년 ${calendarMonth+1}월`;
   document.getElementById('hdr-month').textContent=`${calendarMonth+1}월`;
+  renderMonthGrid(g,school,calendarYear,calendarMonth,monthPrefix());
+  if(isListMode)buildList();
+  buildCalendarNotes();
+  updateAlertBadge();
+}
+function renderMonthGrid(g,school,calendarYear,calendarMonth,prefix){
   const fd=new Date(calendarYear,calendarMonth,1).getDay();
   const days=new Date(calendarYear,calendarMonth+1,0).getDate();
   const previousDays=new Date(calendarYear,calendarMonth,0).getDate();
@@ -1195,7 +1245,7 @@ function buildCal(){
     b.innerHTML=`<div class="dn">${previousDays-fd+1+i}</div>`;g.appendChild(b);
   }
   for(let d=1;d<=days;d++){
-    const ds=`${monthPrefix()}-${String(d).padStart(2,'0')}`;
+    const ds=`${prefix}-${String(d).padStart(2,'0')}`;
     const dow=(fd+d-1)%7;const evs=EM[ds]||[];
     const notices=school.byDate[ds]||[];
     const cell=document.createElement('div');cell.className='dc';
@@ -1233,9 +1283,6 @@ function buildCal(){
   }
   const ld=(fd+days-1)%7;const need=ld===6?0:6-ld;
   for(let i=1;i<=need;i++){const b=document.createElement('div');b.className='dc dim';b.innerHTML=`<div class="dn">${i}</div>`;g.appendChild(b);}
-  if(isListMode)buildList();
-  buildCalendarNotes();
-  updateAlertBadge();
 }
 function changeMonth(delta){
   const next=new Date(calendarYear,calendarMonth+delta,1);
@@ -1318,9 +1365,12 @@ function toggleList(){
   else{cm.classList.remove('lm');btn.textContent='목록 보기';}
 }
 function buildList(){
-  const lw=document.getElementById('listWrap');lw.innerHTML='';
+  renderMonthList(document.getElementById('listWrap'),monthPrefix());
+}
+function renderMonthList(lw,prefix){
+  lw.innerHTML='';
   const school=schoolCalendar();
-  [...new Set([...Object.keys(EM),...Object.keys(school.byDate),'2026-10-20','2026-11-29'])].filter(ds=>ds.startsWith(monthPrefix())).sort().forEach(ds=>{
+  [...new Set([...Object.keys(EM),...Object.keys(school.byDate),'2026-10-20','2026-11-29'])].filter(ds=>ds.startsWith(prefix)).sort().forEach(ds=>{
     const d=new Date(ds+'T00:00:00');const evs=EM[ds]||[];
     const g2=document.createElement('div');g2.className='lg2';
     const h=document.createElement('div');h.className='lgh'+(ds===TODAY?' tr':'');
@@ -1491,6 +1541,7 @@ function buildAlerts(){
 // ── CAL NL HANDLER ────────────────────────────────────────────────────
 let calPending=null;
 async function calNLParse(){
+  if(calendarCommand('cal-nl-input','cal-nl-status'))return;
   if(!window.ScheduleBridge){const st=document.getElementById('cal-nl-status');st.textContent='요청 연결을 불러오지 못했습니다. 새로고침해 주세요.';st.style.display='block';return;}
   return window.ScheduleBridge.submitFrom('cal');
 }
@@ -1639,21 +1690,63 @@ window.scheduleDataReady=loadData().then(()=>{
 <script src="bridge-client.js?v=20260914-layout"></script>
 <script>
 for(const area of document.querySelectorAll('#calGrid,#listWrap')){
-  let start=null;
   area.style.touchAction='pan-y pinch-zoom';
-  area.addEventListener('touchstart',e=>{
-    start=e.touches.length===1?e.touches[0]:null;
-  },{passive:true});
-  area.addEventListener('touchcancel',()=>{start=null});
-  area.addEventListener('touchend',e=>{
-    const first=start;
+  let start,preview,dir,dx,settling=false;
+  function move(x){
+    area.style.transform='translateX('+x+'px)';
+    preview.style.transform='translateX('+(x+dir*area.offsetWidth)+'px)';
+  }
+  function finish(commit){
     start=null;
-    if(!first || e.touches.length || !e.changedTouches.length)return;
-    const end=e.changedTouches[0];
-    const x=end.clientX-first.clientX, y=end.clientY-first.clientY;
-    if(Math.abs(x)<50 || Math.abs(x)<1.6*Math.abs(y))return;
+    if(!preview || settling)return;
+    settling=true;
+    const duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:190;
+    preview.style.transition=area.style.transition='transform '+duration+'ms ease-out';
+    move(commit?-dir*area.offsetWidth:0);
+    setTimeout(()=>{
+      preview.remove();preview=null;
+      area.style.transition=area.style.transform='';
+      settling=false;
+      if(commit){area.scrollTop=0;changeMonth(dir);}
+    },duration);
+  }
+  area.addEventListener('touchstart',e=>{
+    if(settling)return;
+    if(e.touches.length!==1){finish(false);return;}
+    start=e.touches[0];dx=0;
+  },{passive:true});
+  area.addEventListener('touchmove',e=>{
+    if(!start || e.touches.length!==1)return;
+    const x=e.touches[0].clientX-start.clientX,y=e.touches[0].clientY-start.clientY;
+    if(!preview){
+      if(Math.max(Math.abs(x),Math.abs(y))<7)return;
+      if(Math.abs(x)<1.3*Math.abs(y)){start=null;return;}
+    }
     if(e.cancelable)e.preventDefault();
-    changeMonth(x<0?1:-1);
+    dx=Math.max(-area.offsetWidth,Math.min(area.offsetWidth,x));
+    const next=x<0?1:-1;
+    if(!preview || next!==dir){
+      dir=next;
+      const date=new Date(calendarYear,calendarMonth+dir,1);
+      const prefix=date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0');
+      if(!preview){
+        preview=document.createElement('div');
+        preview.className=area.className;
+        preview.inert=true;
+        area.parentElement.style.position='relative';
+        Object.assign(preview.style,{position:'absolute',left:area.offsetLeft+'px',top:area.offsetTop+'px',width:area.offsetWidth+'px',height:area.offsetHeight+'px'});
+        area.after(preview);
+      }
+      preview.replaceChildren();
+      if(area.id==='calGrid')renderMonthGrid(preview,schoolCalendar(),date.getFullYear(),date.getMonth(),prefix);
+      else renderMonthList(preview,prefix);
+    }
+    move(dx);
+  },{passive:false});
+  area.addEventListener('touchcancel',()=>finish(false));
+  area.addEventListener('touchend',e=>{
+    if(preview && e.cancelable)e.preventDefault();
+    finish(Math.abs(dx)>=Math.min(110,area.offsetWidth*.22));
   },{passive:false});
 }
 (()=>{
